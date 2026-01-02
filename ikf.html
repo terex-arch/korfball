@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKF in Egypt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://z-cdn-media.chatglm.cn/files/a3f04fe7-bade-4ae9-8596-aa7949444b2c.jpg?auth_key=1867297505-667241d59e364d1cba79b609b6cc186c-0-afdae650bfda800ee05d04e0491e2ac4');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #feca57 75%, #48c9b0 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff20" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 2;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px 20px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: #3498db;
+        }
+        
+        .korfball-image {
+            float: right;
+            width: 350px;
+            height: 250px;
+            margin: 0 0 20px 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .korfball-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .korfball-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 250px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .caption {
+            transform: translateY(0);
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .rules-container {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .rule-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .rule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #3498db;
+        }
+        
+        .rule-card h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .rule-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .reason-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .reason-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .reason-card h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .cta-section {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .cta-section h2 {
+            margin-bottom: 20px;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-accept {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .btn-accept:hover {
+            background-color: #229954;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-reject {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-reject:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+        }
+        
+        .message {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message-accept {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .message-reject {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .video-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .red-text {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .blue-text {
+            color: #3498db;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .korfball-image {
+                float: none;
+                width: 100%;
+                margin: 0 0 20px 0;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 200px;
+            }
+        }
+        
+        /* Animation for rule cards */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .rule-card:nth-child(1) {
+            animation: slideIn 0.5s ease forwards;
+        }
+        
+        .rule-card:nth-child(2) {
+            animation: slideIn 0.7s ease forwards;
+        }
+        
+        .rule-card:nth-child(3) {
+            animation: slideIn 0.9s ease forwards;
+        }
+        
+        .rule-card:nth-child(4) {
+            animation: slideIn 1.1s ease forwards;
+        }
+        
+        .rule-card:nth-child(5) {
+            animation: slideIn 1.3s ease forwards;
+        }
+        
+        .rule-card:nth-child(6) {
+            animation: slideIn 1.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IKF in Egypt</h1>
+            <p>International Korfball Federation - Egypt Chapter</p>
+        </header>
+        
+        <div class="content">
+            <section class="section">
+                <h2>What is Korfball?</h2>
+                <div class="korfball-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a3f04fe7-bade-4ae9-8596-aa7949444b2c.jpg?auth_key=1867297505-667241d59e364d1cba79b609b6cc186c-0-afdae650bfda800ee05d04e0491e2ac4" alt="Korfball Match">
+                </div>
+                <p>Korfball is a unique mixed-gender team sport that originated in the Netherlands in 1902. It's similar to basketball but with distinct rules that make it inclusive and strategic. The game is played on a court divided into two halves, with two teams of eight players each (four male and four female).</p>
+                <p>Players score by shooting a ball through a korf (Dutch for "basket") which is mounted on a 3.5-meter high pole. Unlike basketball, players cannot dribble or run with the ball, and defenders must maintain an arm's length distance from their opponents. The game emphasizes teamwork, strategy, and gender equality, as both male and female players have equal roles and opportunities to score.</p>
+                <p>Korfball is played in over 70 countries worldwide and is recognized by the International Olympic Committee. The sport is known for its fast-paced action, tactical gameplay, and strong emphasis on fair play and sportsmanship.</p>
+                
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/8ca73425-6aad-4cf2-86ad-9e26d767e52d.jpg?auth_key=1867297505-a3a74fbf8c6c4a2c81e35dc0ee383f71-0-dc0bd9f5688e6501d65e5616a762554d" alt="Korfball Competition">
+                        <div class="caption">International Korfball Competition</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/2c55f6b0-4419-4492-a439-eb343b855260.jpg?auth_key=1867301130-df64b96920074e198b9519ff2d3d6696-0-7d682ee7f6e29ce66e7d2546d5128332" alt="Korfball Equipment">
+                        <div class="caption">Korfball Equipment Setup</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/7b79d373-a889-4323-9447-b81350b21a8b.jpg?auth_key=1867301130-42ecdf3a8b954af09757a92bb805f07b-0-0bf62ab4866f624008acb1864b5216a5" alt="Korfball Court">
+                        <div class="caption">Korfball Court Layout</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://z-cdn-media.chatglm.cn/files/d8a12081-482e-4441-85cd-cd1ffb9e5c9e.jpg?auth_key=1867301130-d9bb766066ee48ec8cd217052fb8565b-0-765da9c607a1cd1b75c10c9750b79277" alt="Korfball Ball Detail">
+                        <div class="caption">Detailed View of Korfball Ball</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2>Korfball Rules</h2>
+                <div class="rules-container">
+                    <div class="rule-card">
+                        <h3><span class="rule-icon">1</span>Team Composition</h3>
+                        <p>Each team consists of 8 players: 4 men and 4 women. The court is divided into two zones, with 2 men and 2 women from each team in each zone.</p>
+                    </div>
+                    <div class="rule-card">
+                        <h3><span class="rule-icon">2</span>Playing Zones</h3>
+                        <p>Players must stay in their designated zones (attack or defense). After every two goals scored, players switch zones.</p>
+                    </div>
+                    <div class="rule-card">
+                        <h3><span class="rule-icon">3</span>Ball Handling</h3>
+                        <p>Players cannot run with the ball, dribble, or hold it for more than 2-3 seconds. The ball must be passed to teammates.</p>
+                    </div>
+                    <div class="rule-card">
+                        <h3><span class="rule-icon">4</span>Defending</h3>
+                        <p>Defenders must be of the same gender as their opponent and maintain an arm's length distance when defending.</p>
+                    </div>
+                    <div class="rule-card">
+                        <h3><span class="rule-icon">5</span>Scoring</h3>
+                        <p>Points are scored by shooting the ball through the opponent's korf. A goal is worth 1 point regardless of distance.</p>
+                    </div>
+                    <div class="rule-card">
+                        <h3><span class="rule-icon">6</span>Game Duration</h3>
+                        <p>A standard game consists of two halves of 30 minutes each, with a 10-minute break in between.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2>Why Should You Play Korfball?</h2>
+                <div class="reasons">
+                    <div class="reason-card">
+                        <h3>Great Workout</h3>
+                        <p>This game enhances personality by teaching individuals how to cooperate with their teammates.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>Strategic Thinking</h3>
+                        <p>Korfball requires tactical planning and quick decision-making, helping to develop mental skills alongside physical abilities.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>Team Building</h3>
+                        <p>The mixed-gender nature of the game fosters communication, respect, and teamwork among players of different backgrounds.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>Growing Community</h3>
+                        <p>Join Egypt's expanding korfball community and be part of an international network of players and enthusiasts.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>Easy to Learn</h3>
+                        <p>The basic rules are simple to understand, making it accessible to beginners while still challenging for experienced players.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>Direct Federation Access</h3>
+                        <p>Also, when you decide to join the game, you can join the federation directly, unlike basketball which requires training for more than a year and passing entrance exams. Here, you can join much more quickly.</p>
+                        <p>Furthermore, if you are 18 years or older and have experience in the game, you can apply for national team tryouts.</p>
+                        <p class="blue-text">The game is safer for both men and girls in defense.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="cta-section">
+                <h2>Join Our Korfball Community</h2>
+                <p>Ready to experience this exciting mixed-gender sport? Join us for our weekly training sessions!</p>
+                
+                <div class="buttons">
+                    <button class="btn btn-accept" id="acceptBtn">Accept</button>
+                    <button class="btn btn-reject" id="rejectBtn">Refuse</button>
+                </div>
+                
+                <div class="message message-accept" id="acceptMessage">
+                    We are waiting for you in Green Hills Club on suterday at 8:30
+                </div>
+                
+                <div class="message message-reject" id="rejectMessage">
+                    Thanks
+                </div>
+            </section>
+            
+            <section class="video-section">
+                <h2>Watch Korfball in Action</h2>
+                <p>See how this exciting sport is played at the international level:</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/etA6NXqp_nA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 IKF Egypt. All rights reserved.</p>
+            <p>Follow us on social media for updates and events!</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.getElementById('acceptBtn').addEventListener('click', function() {
+            // Hide any existing messages
+            document.getElementById('rejectMessage').style.display = 'none';
+            
+            // Show the accept message
+            const acceptMessage = document.getElementById('acceptMessage');
+            acceptMessage.style.display = 'block';
+            
+            // Hide the buttons
+            document.getElementById('acceptBtn').style.display = 'none';
+            document.getElementById('rejectBtn').style.display = 'none';
+        });
+        
+        document.getElementById('rejectBtn').addEventListener('click', function() {
+            // Hide any existing messages
+            document.getElementById('acceptMessage').style.display = 'none';
+            
+            // Show the reject message
+            const rejectMessage = document.getElementById('rejectMessage');
+            rejectMessage.style.display = 'block';
+            
+            // Hide the buttons
+            document.getElementById('acceptBtn').style.display = 'none';
+            document.getElementById('rejectBtn').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
